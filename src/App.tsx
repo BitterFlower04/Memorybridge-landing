@@ -325,8 +325,8 @@ export default function App() {
   const [email2, setEmail2] = useState("");
   const [done1, setDone1] = useState(false);
   const [done2, setDone2] = useState(false);
-
-  const submit = (e, which) => {
+  
+  const submit = (e: React.FormEvent, which: number) => {
     e.preventDefault();
     if (which === 1 && email) setDone1(true);
     if (which === 2 && email2) setDone2(true);
@@ -338,7 +338,7 @@ export default function App() {
 
       <nav>
         <div className="nav-logo">MemoryBridge</div>
-        <button className="nav-cta" onClick={() => document.getElementById('cta').scrollIntoView({behavior:'smooth'})}>
+        <button className="nav-cta" onClick={() => document.getElementById('cta')?.scrollIntoView({behavior:'smooth'})}>
           Rejoindre la bêta
         </button>
       </nav>
